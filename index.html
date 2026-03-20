@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Game</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 Crypto Trading Game</h1>
+            <div class="header-info">
+                <div class="balance-section">
+                    <div class="balance-item">
+                        <span class="label">💵 USD:</span>
+                        <span class="value" id="usdBalance">$10,000.00</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="label">📊 Portefeuille:</span>
+                        <span class="value" id="portfolioValue">$10,000.00</span>
+                    </div>
+                </div>
+                <div class="timer" id="priceTimer">Mise à jour dans: 60s</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Crypto List Sidebar -->
+            <aside class="sidebar">
+                <h2>Cryptos</h2>
+                <div class="crypto-list" id="cryptoList"></div>
+            </aside>
+
+            <!-- Main Chart Area -->
+            <main class="main-content">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <h2 id="selectedCryptoName">Bitcoin</h2>
+                            <div class="trend-indicator" id="trendIndicator">
+                                <div class="indicator-dot" id="indicatorDot"></div>
+                                <span class="indicator-text" id="indicatorText">Neutre</span>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <span class="current-price" id="currentPrice">$45,000.00</span>
+                            <span class="price-change" id="priceChange24h">+5.2%</span>
+                        </div>
+                    </div>
+                    <canvas id="priceChart"></canvas>
+                </div>
+
+                <!-- Trading Panel -->
+                <div class="trading-panel">
+                    <div class="trading-section">
+                        <h3>Acheter</h3>
+                        <div class="input-group">
+                            <input type="number" id="buyAmount" placeholder="Montant (USD)" min="1" step="1">
+                            <button id="buyMaxBtn" class="btn btn-secondary">Max</button>
+                            <button id="buyBtn" class="btn btn-buy">Acheter</button>
+                        </div>
+                        <div class="trading-info" id="buyInfo"></div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="trading-section">
+                        <h3>Vendre</h3>
+                        <div class="input-group">
+                            <input type="number" id="sellAmount" placeholder="Quantité à vendre" min="0.00000001" step="0.00000001">
+                            <button id="sellMaxBtn" class="btn btn-secondary">Max</button>
+                            <button id="sellBtn" class="btn btn-sell">Vendre</button>
+                        </div>
+                        <div class="trading-info" id="sellInfo"></div>
+                    </div>
+                </div>
+
+                <!-- Holdings -->
+                <div class="holdings-panel">
+                    <h2>Mes Holdings</h2>
+                    <div class="holdings-list" id="holdingsList"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Version Display -->
+    <div class="version-display" id="versionDisplay">v1.0.0</div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
